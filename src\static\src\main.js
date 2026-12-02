@@ -18,5 +18,6 @@ invoke('getTraceability').then((data) => {
     <table border="1" cellpadding="8"><tr><th>ID</th><th>Title</th><th>Standard</th><th>Status</th></tr>${rows}</table>
   `;
 }).catch((e) => {
-  document.getElementById('root').innerHTML = '<h2>Failed to load: ' + e + '</h2>';
+  document.getElementById('root').innerHTML = '<h2>Failed to load: ' + (e.message || JSON.stringify(e)) + '</h2><pre>' + JSON.stringify(e, null, 2) + '</pre>';
+  console.log('INVOKE FAILED:', e);
 });
